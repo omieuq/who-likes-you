@@ -1,0 +1,40 @@
+<script>
+let step = 0;
+
+function nextStep() {
+
+    if(step === 0){
+        document.getElementById("start").style.display = "none";
+        document.getElementById("error").style.display = "block";
+        step++;
+        return;
+    }
+
+    if(step === 1){
+        document.getElementById("error").style.display = "none";
+        document.getElementById("loading").style.display = "block";
+
+        let progress = 0;
+        let bar = document.getElementById("bar");
+
+        let interval = setInterval(() => {
+
+            progress++;
+
+            bar.style.width = progress + "%";
+
+            if(progress >= 100){
+                clearInterval(interval);
+
+                setTimeout(() => {
+                    document.getElementById("loading").style.display = "none";
+                    document.getElementById("success").style.display = "block";
+                }, 500);
+            }
+
+        }, 30);
+
+        step++;
+    }
+}
+</script>
